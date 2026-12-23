@@ -175,6 +175,9 @@ ee 41 40 00 00
 - `inkcut/` — the Inkcut plugin (Python) and its seam tests.
 - `.github/workflows/build.yml` — tests on Linux/macOS/Windows, the seam tests, release
   archives for linux-x86_64, macos-arm64, macos-x86_64 and windows-x86_64.
+- `docs/bridge-protocol.md` — the Design Space bridge vocabulary read out of `app.asar` and
+  the device plugin: the `NativeModel.Bridge` protobuf messages, the interaction codes, the
+  machine error codes, the Athena/Zorro command class names.
 - `src/maker-athena.swift` — the driver: RFCOMM, AES session, frames file, Go/Pause waits.
 - `src/build-maker-athena.sh` — builds it as an app bundle and ad-hoc signs it.
 - `src/ath-test.sh`, `src/ath-report.py` — run a frames file, print a timestamped transcript.
