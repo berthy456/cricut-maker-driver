@@ -1,0 +1,63 @@
+"""Registers the Cricut Maker driver, its protocol and its transport in Inkcut.
+
+Inkcut has no entry-point discovery, so this manifest is registered by
+cricut_maker_inkcut.launcher when Inkcut starts.
+"""
+from enaml.workbench.api import Extension
+from enaml.workbench.plugin_manifest import PluginManifest
+from inkcut.device.extensions import (
+    DeviceDriver, DeviceProtocol, DeviceTransport,
+    DEVICE_DRIVER_POINT, DEVICE_PROTOCOL_POINT, DEVICE_TRANSPORT_POINT,
+)
+
+
+def protocol_factory(driver, declaration):
+    from .protocol import AthenaProtocol, AthenaProtocolConfig
+    return AthenaProtocol(
+        declaration=declaration,
+        config=AthenaProtocolConfig(**driver.get_protocol_config('athena')),
+    )
+
+
+def transport_factory(driver, declaration, protocol):
+    from .transport import AthenaTransport, AthenaTransportConfig
+    return AthenaTransport(
+        declaration=declaration,
+        protocol=protocol,
+        config=AthenaTransportConfig(**driver.get_connection_config('athena')),
+    )
+
+
+enamldef CricutMakerManifest(PluginManifest):
+    id = 'cricut.maker'
+
+    Extension:
+        id = 'athena_protocol'
+        point = DEVICE_PROTOCOL_POINT
+        DeviceProtocol:
+            id = 'athena'
+            name = 'Athena'
+            factory = protocol_factory
+
+    Extension:
+        id = 'athena_transport'
+        point = DEVICE_TRANSPORT_POINT
+        DeviceTransport:
+            id = 'athena'
+            name = 'cricut-maker daemon'
+            factory = transport_factory
+
+    Extension:
+        id = 'maker_driver'
+        point = DEVICE_DRIVER_POINT
+        DeviceDriver:
+            manufacturer = 'Cricut'
+            model = 'Maker'
+            width = '12in'
+            length = '12in'
+            protocols = ['athena']
+            connections = ['athena']
+            default_config = {
+                'protocol': {'athena': {'clamp': 'pen', 'pressure': 120}},
+                'connection': {'athena': {'machine': 'pipe'}},
+            }

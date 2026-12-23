@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cricut-maker-inkcut"
+version = "0.1.0"
+description = "Cricut Maker driver for Inkcut, through the cricut-maker daemon"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.8"
+dependencies = ["inkcut"]
+
+[project.scripts]
+cricut-inkcut = "cricut_maker_inkcut.launcher:main"
+cricut-maker-client = "cricut_maker_inkcut.wire:main"
+
+[tool.setuptools]
+packages = ["cricut_maker_inkcut"]
+
+[tool.setuptools.package-data]
+cricut_maker_inkcut = ["*.enaml"]
